@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login-Page</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="login-page-main">
+      <div class="login-page">
+        <h2 class="login-page-heading">Welcome Back</h2>
+        <p class="login-page-paragraph">Login to FinTrack Pro</p>
+        <form id="login-form">
+          <div class="login-form-input1">
+            <label for="Username">Username</label>
+            <input type="text" name="Username" id="Username" required/>
+          </div>
+          <div class="login-form-input2">
+            <label for="Password">Password</label>
+            <input type="password" name="Password" id="Password" required/>
+          </div>
+          <button type="submit">Login</button>
+        </form>
+        <p class="login-page-footer">
+          Don't have an account? <a href="./register.html">Register here</a>
+        </p>
+      </div>
+    </main>
+    <script src="./services/login.js" type="module"></script>
+  </body>
+</html>

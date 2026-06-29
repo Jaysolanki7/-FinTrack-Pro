@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTrack Pro</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="left">
+        <div class="logo">
+          <i class="ri-stack-fill"></i>
+          <div class="sidebar-logo">
+            <h2>FinTrack Pro</h2>
+            <p>Enterprise Finance</p>
+          </div>
+        </div>
+        <div class="navigation">
+          <div class="sidebar-functions">
+            <button id="dashboard">
+              <i class="ri-dashboard-fill"></i> Dashboard
+            </button>
+            <button id="settings">
+              <i class="ri-settings-3-line"></i> Settings
+            </button>
+          </div>
+          <button class="btn">
+            <i class="ri-add-large-line"></i> Add Transition
+          </button>
+        </div>
+      </div>
+      <div class="right">
+        <header>
+          <div class="header-right-top">
+            <h2 id="username">User</h2>
+            <button id="logout-button">
+              <i class="ri-logout-box-r-line"></i>Logout
+            </button>
+          </div>
+        </header>
+        <div class="right-dashboard-main">
+          <div class="right-dashboard-main-heading">
+            <h2>Financial Overview</h2>
+            <p>Real-time tracking application</p>
+          </div>
+          <div class="dashboard-card-container">
+            <div class="dashboard-card">
+              <div class="bg-blue dashboard-card-logo-container">
+                <i class="ri-bank-line"></i>
+              </div>
+              <p>Current Balance</p>
+              <h3 id="currentBalance">$0.00</h3>
+            </div>
+            <div class="dashboard-card">
+              <div class="bg-green dashboard-card-logo-container">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+              </div>
+              <p>Total Income</p>
+              <h3 id="totalIncome">$0.00</h3>
+            </div>
+            <div class="dashboard-card">
+              <div class="bg-red dashboard-card-logo-container">
+                <i class="fa-solid fa-arrow-trend-down"></i>
+              </div>
+              <p>Total Expense</p>
+              <h3 id="totalExpense">$0.00</h3>
+            </div>
+            <div class="dashboard-card">
+              <div class="bg-blue dashboard-card-logo-container">
+                <i class="fa-solid fa-piggy-bank"></i>
+              </div>
+              <p>Total Transactions</p>
+              <h3 id="totalTransations">0</h3>
+            </div>
+          </div>
+          <div class="main-bottom">
+            <div class="main-bottom-left">
+              <div class="main-bottom-left-section1">
+                <h1>Cash Flow Analysis</h1>
+                <div class="chart-area">
+                  <canvas id="cashFlowChart"></canvas>
+                </div>
+              </div>
+              <div class="All-transition">
+                <h1>All Transactions</h1>
+                <div class="All-transition-section2">
+                  <div class="All-transition-section2-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                      type="text"
+                      id="searchInput"
+                      placeholder="Search transactions..."
+                    />
+                  </div>
+                  <select
+                    class="All-transition-section2-select"
+                    id="typeFilter"
+                    style="
+                      padding: 10px;
+                      border: 1px solid var(--border-color);
+                      border-radius: 8px;
+                      background: var(--bg-main);
+                      color: var(--text-dark);
+                      cursor: pointer;
+                      outline: none;
+                    "
+                  >
+                    <option value="all">All Types</option>
+                    <option value="income">Income Only</option>
+                    <option value="expense">Expense Only</option>
+                  </select>
+                </div>
+                <div class="All-transition-table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>DATE</th>
+                        <th>DESCRIPTION</th>
+                        <th>CATEGORY</th>
+                        <th>AMOUNT</th>
+                        <th>ACTIONS</th>
+                      </tr>
+                    </thead>
+                    <tbody id="transactionTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="side-column">
+              <div class="side-column-card">
+                <div class="card-header">
+                  <h3>Preferences</h3>
+                </div>
+                <div class="preference-item">
+                  <div>
+                    <h4>Dark Mode</h4>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="darkModeToggle" />
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                <button id="resetDataBtn">
+                  <i class="fa-solid fa-trash"></i> Reset All Data
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="settings-main hidden">
+          <div class="settings-main-heading">
+            <h1>Settings</h1>
+            <p>Manage your account profile and app formatting.</p>
+          </div>
+          <div class="settings-main-card">
+            <h1>Profile Details</h1>
+            <form class="settings-main-form">
+              <div class="settings-main-form-input-container">
+                <div class="settings-main-form-input1">
+                  <label for="settings-username">Full Name</label>
+                  <input id="settings-username" type="text" required />
+                </div>
+                <div class="settings-main-form-input2">
+                  <label for="settingCurrency">Primary Currency</label>
+                  <select id="settingCurrency" required>
+                    <option value="$">USD ($)</option>
+                    <option value="€">EUR (€)</option>
+                    <option value="£">GBP (£)</option>
+                    <option value="₹">INR (₹)</option>
+                    <option value="¥">JPY (¥)</option>
+                  </select>
+                </div>
+              </div>
+              <button class="save-changes-btn" type="submit">
+                Save Changes
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="addTransactionModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="addTransactionModalh2">Add Transaction</h2>
+          <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <form id="addTransactionForm" class="modal-form">
+          <div class="form-group">
+            <label for="transactionType">Type</label>
+            <select id="transactionType" required>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+            <input
+              type="text"
+              id="description"
+              placeholder="e.g. Amazon, Salary, Coffee"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount">Amount</label>
+              <input type="number" id="amount" placeholder="0.00" required />
+            </div>
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select a category</option>
+              <option value="food">Food</option>
+              <option value="transport">Transport</option>
+              <option value="entertainment">Entertainment</option>
+              <option value="utilities">Utilities</option>
+              <option value="salary">Salary</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <button type="submit" class="save-btn">Save Transaction</button>
+        </form>
+      </div>
+    </div>
+    <script src="services/main.js" type="module"></script>
+  </body>
+</html>
